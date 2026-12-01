@@ -1,5 +1,22 @@
 # VisionX
 
+**Assistive stereo-vision glasses for people with low vision.** A stereo camera and audio
+interface that helps the user find objects, check distances, read text and hear scene
+descriptions. Final project for I308 Computer Vision at Universidad de San Andrés
+(Spring 2026), in progress; it runs over USB on a computer first, with a Raspberry Pi and
+battery version planned.
+
+- **Pipeline:** stereo capture and calibration, depth estimation (classical baselines and
+  CREStereo), object detection, OCR and speech output, with four modes: find and guide,
+  distance, read and describe.
+- **Stack:** Python 3.11, OpenCV, PyTorch, uv, pytest.
+- **Team:** Bautista García (data, depth estimation, evaluation) and Tomás (camera,
+  calibration, detection, voice, modes).
+
+The rest of this README and the documents in `docs/` are the team's working notes, in Spanish.
+
+---
+
 Proyecto de I308 Visión Artificial, UdeSA, primavera 2026. Buscamos que una cámara estéreo
 ayude a una persona con baja visión a buscar objetos, consultar distancias, leer y describir
 escenas mediante audio. Primero funcionará por USB en computadora; después incorporará
