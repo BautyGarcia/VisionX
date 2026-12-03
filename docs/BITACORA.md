@@ -40,6 +40,45 @@ En documentación puede escribirse «sin pruebas de software ni mediciones; revi
 y diff». En una medición real, conservar CSV/JSONL/artefacto verificable; un texto sin datos
 no reemplaza la evidencia. No pegar secretos, pesos ni videos en esta bitácora.
 
+## 2026-12-03 — T16: fechas nuevas y plan hasta el 15/12; corrimiento por desplazamiento
+
+Tarea: T16 (y T12 para la mejora). Persona/agente: Bauty / Claude Code. Rama
+`a/T16-plan-entregas`. Solo documentación.
+
+**Fechas nuevas (informadas por Bauty):**
+- entrega parcial el 4/12: la app funcionando, sin pulir, y probablemente el póster en borrador
+  (a confirmar);
+- defensa con póster el 7/12;
+- entrega final del código el 15/12.
+
+Reemplazan el 10/12 del ROADMAP y el 4/7/12 de PLAN-CIERRE.
+
+**Estado al 3/12:**
+- `main` no cambia desde el 24/11 (#98).
+- El 24/11 se grabó el lugar 2 (`recordings/banco-s1-e02`), con el alta 2 (`camara-desconocida-2`:
+  113,5°, k1 −0,042) y tres trazas de voz en `outputs/plug-and-play/`. Sin evaluar y sin entrada
+  propia en esta bitácora: queda para hoy.
+- No hay video real para D, ni prueba con personas, ni D435i, ni M8/M10 registrados.
+- Informe y póster sin empezar.
+
+**Decisión de diseño:**
+- Para la calibración siempre hay participación humana (girar, desplazar, dar un objeto).
+- El error dominante en la ELP real es el corrimiento de disparidad del lugar 1 (~18 px:
+  giro horizontal entre los ojos y centros). Se propone medirlo con un desplazamiento lateral de
+  la cámara:
+  - el mismo ojo en dos lugares da la profundidad salvo la escala;
+  - la ordenada de la recta disparidad contra 1/z es el corrimiento.
+- El objeto a distancia conocida pasa a ser un control, no un ajuste.
+- Criterio de éxito escrito antes de medir: PLAN-CIERRE §0.3.
+
+**Evidencia:** sin pruebas de software ni mediciones. Revisión del estado del repositorio, de
+las grabaciones locales y de las entradas del 23/11.
+
+**Próximo paso:** el plan día por día de PLAN-CIERRE §0.2.
+- Hoy, Bauty: ensayo de la app, lugar 2 y esqueleto del póster.
+- Hoy, Tomás: confirmar los requisitos con la cátedra, subir lo que tenga probado y armar las
+  figuras.
+
 ## 2026-11-23 (noche) — T12/T13: autocalibración en video real de la ELP, D con video real y la duda de la U-Net hasta la voz
 
 Tarea: T12 (D, G), T13. Persona/agente: Bauty / Claude Code. Rama `a/T13-intervalo-voz`, apilada

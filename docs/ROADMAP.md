@@ -3,9 +3,10 @@
 Actualizado: **18 de noviembre de 2026**, por el pivote de T12 a «CREStereo adaptable»
 ([nota del 18/11](VisionX_Nota_Bauty_CREStereo.pdf)). Material interno para Tomás, Bauty y
 sus agentes.
-Entrega académica: **10 de diciembre de 2026**, confirmada por Tomás. La nota del 18/11
-menciona congelar el 4/12, entrega el 7/12 y exposición el 12/12: esa diferencia está
-**pendiente de confirmar** y no cambia la fecha oficial.
+**Fechas vigentes desde el 3/12** (informadas por Bauty; plan día por día en
+[PLAN-CIERRE, sección 0](PLAN-CIERRE.md#0-plan-del-312-al-1512-reemplaza-el-calendario-de-la-sección-7)):
+entrega parcial el **4/12**, defensa con póster el **7/12** y entrega final del código el
+**15/12**. Reemplazan la del 10/12 y las de la nota del 18/11.
 
 Este archivo contiene el plan y el estado de las tareas. [TECNICO](TECNICO.md) explica cómo
 funciona cada parte. [BITACORA](BITACORA.md) cuenta lo que pasó realmente, con evidencia,
