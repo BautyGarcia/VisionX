@@ -6,7 +6,141 @@ y el reparto entre Tomás y Bauty hasta la entrega. Reemplaza el «Camino a la e
 historia de la red de entrada, de [RED-ENTRADA](RED-ENTRADA.md).
 
 **Fechas:** congelar el 4/12, entrega el 7/12 (informe IEEE ≤ 8 páginas + póster), expo el
-12/12.
+12/12. **Reemplazadas el 3/12: mandan las de la sección 0.**
+
+## 0. Plan del 3/12 al 15/12 (reemplaza el calendario de la sección 7)
+
+Fechas informadas por Bauty el 3/12. Lo marcado «a confirmar» se confirma hoy con la cátedra.
+
+| Fecha | Qué | Qué tiene que estar |
+|---|---|---|
+| **vie 4/12** | Entrega parcial | La app funcionando en la Mac con la ELP: cuatro modos, voz y distancia. No hace falta que esté pulida. Póster en borrador (Bauty cree que lo piden: **a confirmar**) |
+| **lun 7/12** | Defensa del TP | Póster **impreso**, presentación oral y demo en vivo si el lugar lo permite |
+| **mar 15/12** | Entrega final | Código, enlaces a los datos, informe ≤ 8 páginas (que va con esta entrega: **a confirmar**) y póster |
+
+La expo del 12/12 de la nota del 18/11: **a confirmar** si sigue.
+
+### 0.1 Reglas hasta el 15
+
+- **Desde el 4/12, `main` queda siempre lista para la demo.** Lo nuevo va en ramas y entra
+  apagado por defecto hasta probarse en la Mac con la ELP.
+- **El póster del 7 cuenta lo medido hasta el sábado 5.** Lo que se mida después va al informe.
+- **Póster:** un editor (Bauty); Tomás entrega figuras y correcciones. Cada número, con su
+  entrada de BITACORA (sección 4 de [POSTER-INSUMOS](POSTER-INSUMOS.md)).
+- **Imprenta:** para tenerlo el lunes 7 hay que mandarlo el sábado 5 a la mañana. Confirmar hoy
+  el lugar, el horario y el tamaño (A0 o A1, vertical).
+- Lo que suma nota, en orden:
+  1. demo en vivo que anda;
+  2. números con la cámara real, no solo de simulación;
+  3. un aporte propio claro (red de entrada, autocalibración y U-Net), con los resultados
+     negativos contados como hallazgos;
+  4. un póster claro, que tiene puntaje propio;
+  5. modos medidos con personas.
+
+### 0.2 Día por día
+
+| Día | Bauty (Mac, ELP, `depth/`) | Tomás (PC, `app/`, coordinación) |
+|---|---|---|
+| **jue 3** | Ensayo de la app desde `main` con la ELP ([PRUEBA-EN-VIVO](PRUEBA-EN-VIVO.md), `uv sync` con todos los extras): cuatro modos, voz y distancia precisa. Grabar 2–3 min de video de respaldo. Con Claude, sin cámara: evaluar el lugar 2 (`bench marcar`, `bench evaluar` con tablero, perfil `camara-desconocida-2` y U-Net) y escribir la entrada del 24/11 en BITACORA. Esqueleto del póster | Confirmar con la cátedra qué piden el 4 y el 7, y si el informe va el 15. Subir por PR lo que tenga sin integrar desde el 24/11, **solo si ya está probado**. Figuras: E0 por cámara, capturas del stand y de «Cámara nueva», diagrama del sistema. Imprenta |
+| **vie 4** | Entrega parcial: app + video + póster borrador. A la tarde: prototipo del corrimiento por desplazamiento sobre clips, sin cámara (sección 0.3) | Revisar el borrador del póster y mandar correcciones. Empezar en rama los arreglos del lugar 1 (sección 0.4) |
+| **sáb 5** | Cerrar el póster al mediodía con el lugar 2 y, si ya hay número, el corrimiento sobre clips (si no, va como próximo paso). Mandar a imprimir | Revisar cada número del póster contra BITACORA |
+| **dom 6** | Preparar la Mac de la demo (checklist de [EXPO](EXPO.md)) | Dos ensayos completos de la defensa entre los dos, con las preguntas difíciles (0.5) |
+| **lun 7** | **Defensa** | **Defensa** |
+| **mar 8 – jue 10** | Estimador del corrimiento en `depth/` con tests y evaluado en clips. Sesión M8/M10 con la cámara ([MEDICION-MODOS](MEDICION-MODOS.md)) | Paso «corrite de costado» en «Cámara nueva» y arreglos del lugar 1. Sesión M8/M10 por Discord. Si los corre en su PC: el corrimiento en recorridos simulados con verdad conocida |
+| **vie 11 – sáb 12** | **Medición real final con la ELP** (0.3, paso 3). D435i si se consiguió | Evaluar lo que se pueda en la PC; figuras del informe |
+| **dom 13 – lun 14** | Informe: método de profundidad, datos y resultados de profundidad. Reproducir lo de Tomás desde cero | Informe: introducción, sistema (app, voz, detección y modos) y sus resultados. Reproducir lo de Bauty desde cero. README (PR #99), ROADMAP y BITACORA al día |
+| **mar 15** | **Entrega final** | **Entrega final** |
+
+La discusión del informe se escribe entre los dos. En el archivo final edita uno por vez.
+
+### 0.3 La mejora: medir el corrimiento con un desplazamiento
+
+**El problema (lugar 1, BITACORA 23/11):**
+- La ELP tratada como desconocida mide con 41,6 % de error mediano.
+- La causa es un corrimiento de ~18 px de disparidad (a 1920): el giro horizontal entre los
+  ojos más la diferencia de centros.
+- Ese giro no deja rastro en las filas, ni en un solo par.
+- La calibración con dos objetos lo corrige a ±10 %, pero se pierde al girar la cámara o
+  reiniciar, porque la alineación en vivo se vuelve a ajustar.
+
+**La idea:**
+- Siempre hay una persona que puede mover la cámara. Al girarla se mide la focal y la lente
+  (ya hecho: −0,6 % en la ELP real con G).
+- Al **correrla de costado 30–50 cm o dar dos o tres pasos**, el mismo ojo ve la escena desde
+  dos lugares. Con la focal ya medida, eso da la profundidad de cada punto salvo un factor de
+  escala, sin el giro entre ojos.
+- Para cada punto, la disparidad estéreo tiene que ser `a · (1/z) + c`. La ordenada `c` de la
+  recta ajustada sobre muchos puntos es el corrimiento.
+- No hace falta saber cuánto se movió la cámara. La escala sale de la separación (hoja de
+  datos) o de un objeto.
+- Es la autocalibración clásica de un par estéreo que se mueve. Reutiliza el emparejamiento
+  entre cuadros que ya usa `src/visionx/app/autocalibracion.py`.
+
+**El alta quedaría así (~40 s, guiada por voz):**
+1. girar (focal y lente);
+2. correrse de costado (corrimiento);
+3. separación o un objeto (escala);
+4. un objeto a distancia conocida como **control**, no para ajustar. Si falla, la cámara queda
+   «aproximada».
+
+**Requisitos del gesto:** ≥ 20–30 cm de desplazamiento y una escena con cosas cerca y lejos.
+Contra una pared lisa, la recta no queda determinada.
+
+**Pasos:**
+1. **Sin cámara, 4–5/12 (Bauty / Claude).** Sobre los clips con la cámara en movimiento
+   (`dev-1114-buscar-a/b/c`, `acercarse-*`), con la focal de G, comparar `c` contra el
+   corrimiento que da el tablero.
+2. **Integración, 8–10/12.** Bauty: estimador en `depth/` con tests y una interfaz pública
+   (pares + focal → corrimiento en px, su σ y la cantidad de puntos). Tomás: el paso en
+   «Cámara nueva» y guardar el corrimiento en el perfil junto con la alineación. Volver a
+   estimarlo mientras se camina es opcional y va apagado por defecto.
+3. **Medición real, 11–12/12 (Bauty con la ELP).** Dos lugares nuevos con cinta y plomada, ~8
+   stickers cada uno (repartidos como en la sección 6), con el alta completa. Comparar en la
+   misma escena:
+   - el tablero;
+   - el perfil sin corrimiento (como el lugar 1);
+   - el perfil con corrimiento por desplazamiento;
+   - el perfil calibrado con dos objetos.
+
+**Criterio de éxito, escrito antes de medir:**
+- En los clips, `c` a ≤ 0,3 px (a 1920) del tablero en la mediana de los tramos. Con
+  f·B ≈ 36 px·m, eso es < 3 % a 3 m.
+- En la cinta, error mediano por objeto a ≤ 2 puntos del tablero, sin ningún objeto de
+  referencia (solo la separación de 6 cm).
+- Si no llega: queda la calibración con dos objetos y la alineación congelada, y se informa
+  como resultado negativo.
+
+### 0.4 Arreglos del lugar 1 (Tomás, en rama, del 4 al 10)
+
+1. **Congelar la alineación al calibrar.** «Calibrá» y el corrimiento se guardan con la
+   alineación con la que se midieron. Si la alineación en vivo cambia, se vuelve a estimar
+   el corrimiento.
+2. **El contador del giro y del desplazamiento avanza con el movimiento**, no con el tiempo, y
+   pide «movela más» o «apuntá a algo con cosas cerca y lejos».
+3. **La alineación en vivo (C) escribe sus eventos en la traza**, para que se pueda observar.
+4. **Duda total:**
+   - suma la duda de cada paso del alta: la de la focal, el residuo de la recta del
+     corrimiento y la tolerancia de la escala;
+   - en el lugar 1 dijo «a más o menos 1 metro» para una botella a 2,4 m.
+
+### 0.5 Preguntas que hay que tener respondidas para la defensa
+
+- «¿Esto está medido en simulación o con la cámara?». Separar siempre: simulación (+0,2
+  puntos sobre la calibrada) y real (focal −0,6 %; lugar 1 y lugar 2).
+- «¿Qué hicieron ustedes y qué es preentrenado?». CREStereo y YOLO congelados. Son propias la
+  red de entrada, la autocalibración, la U-Net de incertidumbre, la app y la voz.
+- «¿Por qué abandonaron la red de alineación?». El clásico le ganó (19/11). El problema real
+  no era alinear: era no conocer la cámara.
+- «¿Cuándo se equivoca?». El giro horizontal entre ojos (lugar 1), las paredes lisas y la
+  duda que todavía promete de más.
+
+### 0.6 Fuera hasta el 15 (se informa como continuidad, no se borra)
+
+- Raspberry y portátil (T19), alerta (T20), Lite (T17), Fusion-FFS (T18) y comparadores (T14).
+- Video real para la parte real de D y reentrenar la U-Net con cámaras variadas.
+- Prueba con personas (E): solo si sobra tiempo del 8 al 10.
+- Test público reservado de B5 y Fusion: **a decidir** si se corre una vez para la tabla de
+  Fusion del informe o se informa como no corrido.
 
 ## 1. Veredicto
 
