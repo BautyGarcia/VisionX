@@ -20,7 +20,7 @@
 **Leer un plan no autoriza implementarlo.** Respetar el pedido concreto de la persona:
 planificación = documentación; implementación = código del alcance solicitado.
 Para documentación revisar enlaces, coherencia y diff; no ejecutar tests, modelos ni hardware
-salvo pedido expreso. GitHub puede ejecutar su CI automáticamente al publicar un PR.
+salvo pedido expreso. La CI de GitHub está apagada desde el 4/12 (ver abajo).
 
 ## Responsables y paralelismo
 
@@ -42,7 +42,9 @@ salvo pedido expreso. GitHub puede ejecutar su CI automáticamente al publicar u
 - Rama propia desde `origin/main` actualizado: `a/Txx-tema` o `b/Txx-tema`.
 - Sin commits/push directo a `main`, force push, reset destructivo, secretos, pesos ni datos grandes.
 - Agentes commitean/pushean solo cuando la persona lo pide para la tarea. Publicar por PR;
-  el autor puede integrar con checks correctos, sin aprobación obligatoria del compañero.
+  el autor puede integrar sin aprobación obligatoria del compañero. **Desde el 4/12 la CI de
+  GitHub está apagada:** en un PR con código, correr antes en local `uv run ruff format --check .`,
+  `uv run ruff check .` y `uv run pytest`, y anotar el resultado en el PR.
 - Commits `tipo(área): descripción en español`; sin firmas ni coautoría de herramientas.
 - Una tarea se termina con entrega verificable y evidencia. Distinguir código integrado de
   recepción pendiente; CI no prueba cámara, Mac física, MPS, micrófono ni latencia audible.

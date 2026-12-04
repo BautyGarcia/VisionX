@@ -60,6 +60,17 @@ Tarea: T16. Persona/agente: Bauty / Claude Code. Rama `a/T04-lugar-2`. Solo docu
 **Por qué:** el lugar 2 cambia el número central del póster (1,3 % calibrada) y deja dos
 arreglos concretos en la app. Tomás tiene que poder ver sus tareas en `main` sin preguntar.
 
+**CI apagada (decisión de Bauty, 4/12):**
+- El job de macOS no consiguió máquina en GitHub tres veces seguidas: cada intento esperó
+  15 minutos en cola y se canceló sin correr. Eso trababa la integración del PR #101, que solo
+  toca documentos.
+- Se apagó el workflow `ci` y se sacó del ruleset `proteger-main` la regla de checks
+  obligatorios. Siguen activas las otras protecciones: PR obligatorio, squash, sin force push
+  y sin borrar `main`.
+- En los PRs con código, el autor corre en local formato, lint y tests, y lo anota en el PR
+  (AGENTS.md).
+- Para volver atrás: `gh workflow enable ci` y volver a agregar la regla en el ruleset.
+
 **Pendiente de confirmar:** qué piden el 7, si el informe va el 15 y si sigue la expo del 12.
 
 **Próximo paso:** el póster en borrador hoy, y la entrega a Agus.
