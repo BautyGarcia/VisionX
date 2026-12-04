@@ -14,7 +14,7 @@ Fechas informadas por Bauty el 3/12. Lo marcado «a confirmar» se confirma hoy 
 
 | Fecha | Qué | Qué tiene que estar |
 |---|---|---|
-| **vie 4/12** | Entrega parcial | La app funcionando en la Mac con la ELP: cuatro modos, voz y distancia. No hace falta que esté pulida. Póster en borrador (Bauty cree que lo piden: **a confirmar**) |
+| **vie 4/12** | Entrega parcial | **Confirmado por el tutor (Agus) el 4/12:** «algo que tengan con resultados» y un resumen de lo que hay. Sirve el póster aunque no sea el final, o un primer boceto del informe. Va el **póster en borrador** con los resultados, más un mail corto que cuente el estado |
 | **lun 7/12** | Defensa del TP | Póster **impreso**, presentación oral y demo en vivo si el lugar lo permite |
 | **mar 15/12** | Entrega final | Código, enlaces a los datos, informe ≤ 8 páginas (que va con esta entrega: **a confirmar**) y póster |
 
@@ -44,6 +44,39 @@ La expo del 12/12 de la nota del 18/11: **a confirmar** si sigue.
 | **jue 3** | Ensayo de la app desde `main` con la ELP ([PRUEBA-EN-VIVO](PRUEBA-EN-VIVO.md), `uv sync` con todos los extras): cuatro modos, voz y distancia precisa. Grabar 2–3 min de video de respaldo. Con Claude, sin cámara: evaluar el lugar 2 (`bench marcar`, `bench evaluar` con tablero, perfil `camara-desconocida-2` y U-Net) y escribir la entrada del 24/11 en BITACORA. Esqueleto del póster | Confirmar con la cátedra qué piden el 4 y el 7, y si el informe va el 15. Subir por PR lo que tenga sin integrar desde el 24/11, **solo si ya está probado**. Figuras: E0 por cámara, capturas del stand y de «Cámara nueva», diagrama del sistema. Imprenta |
 | **vie 4** | Entrega parcial: app + video + póster borrador. A la tarde: prototipo del corrimiento por desplazamiento sobre clips, sin cámara (sección 0.3) | Revisar el borrador del póster y mandar correcciones. Empezar en rama los arreglos del lugar 1 (sección 0.4) |
 | **sáb 5** | Cerrar el póster al mediodía con el lugar 2 y, si ya hay número, el corrimiento sobre clips (si no, va como próximo paso). Mandar a imprimir | Revisar cada número del póster contra BITACORA |
+
+**Estado al 4/12 a la mañana:** el lugar 2 ya está evaluado (BITACORA 2026-12-03, T04/A). Con
+el tablero mide 1,3 % de error mediano; tratada como desconocida, 46 %, y casi todo es el
+corrimiento (corregido, 1,2 %). Eso cambia dos cosas: el número central del póster pasa a ser
+el 1,3 %, y Tomás suma los puntos 5 y 6 de la sección 0.4.
+
+#### Viernes 4 y sábado 5, en detalle
+
+**Bauty (con Claude):**
+
+| Cuándo | Tarea | Listo cuando |
+|---|---|---|
+| vie 4, mañana | Si el ensayo del 3 no se hizo: `git pull` en `main`, `uv sync` con todos los extras y abrir la app con la ELP ([PRUEBA-EN-VIVO](PRUEBA-EN-VIVO.md)). Probar buscar, distancia, leer y describir, y la voz | Los cuatro modos responden por voz al menos una vez |
+| vie 4, mañana | Grabar 2–3 min de pantalla con la app en uso (video de respaldo para la entrega y la defensa) | Video guardado fuera de Git, con el enlace en BITACORA |
+| vie 4, lo antes posible | Póster en borrador: estructura, textos cortos, los números de [POSTER-INSUMOS](POSTER-INSUMOS.md) §5 (incluido el lugar 2) y las figuras que haya | PDF del borrador |
+| vie 4 | **Entrega parcial:** mandarle a Agus el póster en borrador y un mail corto con el estado (qué anda, qué se midió, qué falta hasta el 15). El video de la app, si está, como enlace | Mail enviado |
+| vie 4, tarde y noche | Prototipo del corrimiento por desplazamiento sobre los clips (sección 0.3, paso 1), sin cámara | `c` comparado contra el tablero en BITACORA, salga bien o mal |
+| sáb 5, hasta el mediodía | Incorporar las correcciones de Tomás. Si el prototipo dio número, sumarlo; si no, va como próximo paso | Póster final en PDF |
+| sáb 5, mediodía | Mandar a imprimir (tamaño y lugar confirmados por Tomás) | Confirmación de la imprenta |
+| sáb 5, tarde | Decidir con Tomás el `b_factor` de la ELP (0,6 seguro y ancho; 0,1–0,3 más justo). Si cambia, va en rama y se prueba en la Mac antes de entrar | Decisión en BITACORA |
+
+**Tomás:**
+
+| Cuándo | Tarea | Listo cuando |
+|---|---|---|
+| vie 4, temprano | Lo del 4 ya está confirmado (póster en borrador con resultados). Falta confirmar con la cátedra qué piden el 7, si el informe va el 15 y si sigue la expo del 12. Avisarle a Bauty | Respuesta en el grupo y en BITACORA |
+| vie 4 | Imprenta: lugar, horario del sábado, tamaño (A0 o A1, vertical) y formato del archivo | Datos pasados a Bauty |
+| vie 4 | Figuras para el póster: diagrama del sistema, E0 por cámara, capturas del stand y de «Cámara nueva». Mandarlas como PNG o SVG | Figuras en manos de Bauty |
+| vie 4, tarde | Revisar el borrador del póster y mandar correcciones (textos y figuras) | Correcciones enviadas |
+| vie 4 en adelante, en rama | Arreglos del lugar 1 (sección 0.4), empezando por **el punto 5**, que explica parte del error del lugar 2 | PR con tests, apagado por defecto hasta probarse en la Mac |
+| sáb 5, mañana | Revisar cada número del póster contra BITACORA y POSTER-INSUMOS | Visto bueno antes de imprimir |
+| sáb 5 | PR #99 (README en inglés): actualizar fechas y la línea vieja de «Bauty, desde el 21/11», e integrarlo o cerrarlo | PR integrado o cerrado |
+| sáb 5, tarde | Decidir el `b_factor` con Bauty | Decisión en BITACORA |
 | **dom 6** | Preparar la Mac de la demo (checklist de [EXPO](EXPO.md)) | Dos ensayos completos de la defensa entre los dos, con las preguntas difíciles (0.5) |
 | **lun 7** | **Defensa** | **Defensa** |
 | **mar 8 – jue 10** | Estimador del corrimiento en `depth/` con tests y evaluado en clips. Sesión M8/M10 con la cámara ([MEDICION-MODOS](MEDICION-MODOS.md)) | Paso «corrite de costado» en «Cámara nueva» y arreglos del lugar 1. Sesión M8/M10 por Discord. Si los corre en su PC: el corrimiento en recorridos simulados con verdad conocida |
@@ -122,6 +155,16 @@ Contra una pared lisa, la recta no queda determinada.
    - suma la duda de cada paso del alta: la de la focal, el residuo de la recta del
      corrimiento y la tolerancia de la escala;
    - en el lugar 1 dijo «a más o menos 1 metro» para una botella a 2,4 m.
+5. **Después de «calibrá», la distancia sale del modelo continuo (agregado el 4/12).** En el
+   lugar 2 las respuestas posteriores a calibrar vinieron de `640x360-i4p2w30` y no del
+   preciso, aunque el preciso se calculó. Los dos objetos usados para calibrar quedaron a −8 %
+   y −10 %, cuando deberían volver exactos (BITACORA 2026-12-03, T04/A). Revisar qué modelo
+   usa «calibrá» para medir y cuál usa la respuesta, y que sean el mismo.
+6. **«Calibrá» con un objeto, si la separación es conocida, corrige solo el corrimiento
+   (agregado el 4/12).** En el lugar 2, offline, un objeto lejano (el bolso a 3,2 m) dejó el
+   resto en 1,6 % de error mediano; dos objetos, ajustando escala y corrimiento, 3,3 %. Con dos
+   objetos la escala se ajusta al ruido. La escala tiene que salir de la separación del perfil;
+   el objeto, cuanto más lejos, mejor.
 
 ### 0.5 Preguntas que hay que tener respondidas para la defensa
 
@@ -131,8 +174,12 @@ Contra una pared lisa, la recta no queda determinada.
   red de entrada, la autocalibración, la U-Net de incertidumbre, la app y la voz.
 - «¿Por qué abandonaron la red de alineación?». El clásico le ganó (19/11). El problema real
   no era alinear: era no conocer la cámara.
-- «¿Cuándo se equivoca?». El giro horizontal entre ojos (lugar 1), las paredes lisas y la
-  duda que todavía promete de más.
+- «¿Cuándo se equivoca?». El giro horizontal entre ojos (lugar 1 y lugar 2: sin corregirlo,
+  46 % con la ELP tratada como desconocida), las paredes lisas y la duda que todavía promete de
+  más.
+- «¿Qué tan bien mide?». Con la cámara calibrada, 1,3 % de error mediano contra cinta y
+  plomada (lugar 2, 8 objetos de 0,5 a 3,5 m). Desconocida y con el corrimiento corregido,
+  1,2 %. El ±6 % del lugar 1 venía de la referencia, no del sistema.
 
 ### 0.6 Fuera hasta el 15 (se informa como continuidad, no se borra)
 

@@ -40,6 +40,146 @@ En documentación puede escribirse «sin pruebas de software ni mediciones; revi
 y diff». En una medición real, conservar CSV/JSONL/artefacto verificable; un texto sin datos
 no reemplaza la evidencia. No pegar secretos, pesos ni videos en esta bitácora.
 
+## 2026-12-04 — T16: qué va en la preentrega y tareas del 4 y del 5 para los dos
+
+Tarea: T16. Persona/agente: Bauty / Claude Code. Rama `a/T04-lugar-2`. Solo documentación.
+
+**Qué cambió:**
+- **Preentrega del 4/12, confirmada por el tutor (Agus):** «algo que tengan con resultados» y
+  un resumen de lo que hay. Sirve el póster aunque no sea el final, o un primer boceto del
+  informe. Se manda el póster en borrador con un mail corto de estado. No hace falta mostrar
+  la app.
+- PLAN-CIERRE §0.2: tabla detallada del viernes 4 y el sábado 5 para cada uno, con «listo
+  cuando».
+- PLAN-CIERRE §0.4: dos arreglos nuevos para Tomás, salidos del lugar 2:
+  - el punto 5: después de «calibrá», la distancia sale del modelo continuo;
+  - el punto 6: con la separación conocida, «calibrá» con un objeto corrige solo el
+    corrimiento.
+- PLAN-CIERRE §0.5: se agregan las respuestas de la defensa con los números del lugar 2.
+
+**Por qué:** el lugar 2 cambia el número central del póster (1,3 % calibrada) y deja dos
+arreglos concretos en la app. Tomás tiene que poder ver sus tareas en `main` sin preguntar.
+
+**Pendiente de confirmar:** qué piden el 7, si el informe va el 15 y si sigue la expo del 12.
+
+**Próximo paso:** el póster en borrador hoy, y la entrega a Agus.
+
+## 2026-12-03 — T04/A: lugar 2 con cinta (`banco-s1-e02`): 1,3 % calibrada, 46 % desconocida, y todo es el corrimiento
+
+Tarea: T04, prueba A y T13. Persona/agente: Bauty (cámara y cinta el 24/11; marcas hoy) / Claude
+Code (evaluación). Mac M2 Max. Rama `a/T04-lugar-2`.
+- Crudos fuera de Git: `recordings/banco-s1-e02/`, `outputs/banco/s1-e02/{tablero,perfil,tablero-unet}/`
+  y `outputs/plug-and-play/voz-s1-e02*.jsonl`.
+- **Retrospectiva:** la sesión con la cámara fue el 24/11 y no se registró ese día.
+
+**Escena (24/11):**
+- Pasillo de abajo, con la cámara en la entrada mirando al ventanal. Luz de día y persiana
+  perforada.
+- 80 min de calentamiento.
+- 8 stickers medidos con plomada, de 0,50 a 3,50 m: vaso 0,50, botella 1,20, mochila 1,50,
+  máquina de film 1,58, caja 2,30, tostadora 2,61, bolso 3,20, taza 3,50.
+- 10 s grabados.
+- Alta 2 en «Cámara nueva» (`camara-desconocida-2`): 113,5°, k1 −0,042 (con G), filas de 9,4 a
+  0,6 px.
+- Falta la foto del armado. En la planilla quedaron vacíos `voz_m` y `voz_nivel`: lo que dijo
+  la voz está en la tabla de abajo.
+
+**Marcas (3/12):**
+- `bench marcar`, con clic en orden de la planilla.
+- Revisadas sobre la imagen rectificada: los 8 caen sobre su sticker.
+
+**`bench evaluar`** (5 pares × 8 stickers = 40 lecturas, ventana de 9 px, crestereo-preciso
+1280×720):
+
+| Sticker | Cinta | Tablero | Perfil «Cámara nueva» |
+|---|---:|---:|---:|
+| vaso | 0,513 | 0,521 (+1,6 %) | 0,425 (−17,1 %) |
+| botella | 1,213 | 1,207 (−0,5 %) | 0,791 (−34,7 %) |
+| mochila | 1,513 | 1,518 (+0,3 %) | 0,874 (−42,2 %) |
+| film | 1,593 | 1,581 (−0,7 %) | 0,918 (−42,3 %) |
+| caja | 2,313 | 2,296 (−0,7 %) | 1,161 (−49,8 %) |
+| tostadora | 2,623 | 2,576 (−1,8 %) | 1,230 (−53,1 %) |
+| bolso | 3,213 | 3,286 (+2,3 %) | 1,347 (−58,1 %) |
+| taza | 3,513 | 3,588 (+2,2 %) | 1,420 (−59,6 %) |
+| **Mediana / P90 (40 lecturas)** | | **1,28 % / 2,66 %**, 100 % ≤ 5 % | **46,1 % / 59,5 %** |
+
+- SGBM B0 con el tablero: 2,0 % / 4,3 %.
+- La referencia ya suma el cero de la cinta (12,9 mm).
+
+**Lecturas:**
+1. **La ELP calibrada mide al 1,3 % contra la cinta.** El ±6 % del lugar 1 era de la referencia
+   (marcas puestas antes), como se sospechaba. Este es el número real del sistema con la cámara
+   conocida.
+2. **Tratada como desconocida, el error es un corrimiento casi constante.**
+   - `1/Z perfil − 1/Z tablero` da +0,425 a +0,485 m⁻¹ en los 8 stickers (en el lugar 1,
+     0,48), es decir ~16 px de disparidad a 1920.
+   - Por eso el error crece con la distancia: 17 % a 0,5 m y 59 % a 3,5 m.
+3. **Todo lo demás del alta está bien** (cuentas sobre las medianas por sticker, script suelto):
+   - con ese corrimiento conocido y la escala de la separación (6 cm), el perfil da **1,24 %**
+     de mediana (máx. 7,2 %, la mochila), igual que el tablero;
+   - ajustando también la escala, sale 0,983: la focal del alta y la separación están a ~2 %;
+   - con k1 en el perfil desapareció el error que dependía de la posición del objeto en la
+     imagen (lugar 1, ±9 %).
+   - **Es la evidencia que faltaba para la mejora de PLAN-CIERRE §0.3:** lo único que hay que
+     medir es el corrimiento.
+4. **Calibrar con objetos, offline sobre el banco:**
+
+   | Cómo | Controles: mediana / máx. |
+   |---|---:|
+   | Dos objetos, escala + corrimiento (mochila + bolso, los de la app) | 3,3 % / 13,8 % (vaso) |
+   | Dos objetos (botella + bolso) | 3,3 % / 6,4 % |
+   | **Un objeto lejano, solo corrimiento** (bolso), escala de la separación | **1,6 % / 7,2 %** |
+   | Un objeto, solo corrimiento (botella) | 2,6 % / 7,4 % |
+   | Un objeto, solo corrimiento (mochila) | 14,3 % / 28,6 % |
+
+   - Con la separación conocida, corregir solo el corrimiento con un objeto lejano anda mejor
+     que ajustar dos cosas con dos objetos.
+   - La mochila es el sticker raro: su corrimiento es 0,485, contra ~0,43 de los demás.
+
+**Voz en vivo del 24/11** (perfil `camara-desconocida-2`, preguntas por consola, modo preciso):
+
+| Objeto | Cinta | Sin calibrar (3 veces) | Después de «calibrá» 1,5 (mochila) y 3,2 (bolso) |
+|---|---:|---:|---:|
+| botella | 1,20 | 0,80 (−33 %), «a más o menos 1 metro» | **1,20 (0 %)**, «a 1,2 metros» |
+| mochila (la app la ve como valija) | 1,50 | 0,89–0,90 (−40 %), «a más o menos 1 metro» | 1,38 (−8 %), «a 1,4 metros» |
+| bolso (la app lo ve como mochila) | 3,20 | 1,33–1,34 (−58 %), «a unos 1,5 metros» | 2,88–2,90 (−10 %), «a 2,9 metros» |
+| vaso | 0,50 | «No veo taza» | «No veo taza» |
+
+- **Sin calibrar, las respuestas son estables** (±1 cm entre repeticiones). En el lugar 1
+  variaban entre corridas.
+- **Los objetos de la calibración no vuelven a su distancia** (−8 % y −10 %), cuando offline
+  esos dos quedan exactos por construcción.
+  - Pista: **después de «calibrá», las respuestas salieron del modelo continuo**
+    (`640x360-i4p2w30`) y no del preciso, aunque el preciso se calculó (`precisa-resultado`).
+    Antes de calibrar respondía el preciso.
+  - Hay que revisar en la app (Tomás) qué modelo se usa al calibrar y cuál al responder.
+- **La voz promete de más después de calibrar:** «a 2,9 metros», en nivel preciso, para algo a
+  3,2 m.
+- Una primera corrida (`voz-s1-e02.jsonl`) calibró con la silla en vez de la botella (la app toma
+  el objeto más centrado) y se descartó.
+
+**U-Net** (`--incertidumbre outputs/crestereo_inc/v2-s0/mejor.pt`, tablero):
+- El intervalo del 90 % cubre el 100 %. `escala_b_sugerida` da 0,10 en total y 0,05–0,37 por
+  rango.
+- **Comprobación del factor 0,6 del lugar 1:** es seguro (no promete de más), pero unas 6 veces
+  más ancho de lo necesario. El 0,6 venía inflado por la referencia de ±5 cm del lugar 1. En la
+  simulación de Tomás, para cámaras como la ELP, era 0,24–0,31.
+- No se cambia la config antes del congelamiento del 4/12; queda para decidir.
+
+**Límites:**
+- Una escena, 8 stickers; las 5 lecturas de cada sticker no son independientes.
+- Las cuentas de corrimiento y calibración son offline, sobre las medianas por sticker, con un
+  script suelto (no versionado).
+- Las voces son por consola, sin micrófono.
+- No se corrieron tests: no hubo cambios de código.
+
+**Próximo paso:**
+- (Tomás) Por qué después de «calibrá» responde el continuo. Que «calibrá» con la separación
+  conocida corrija solo el corrimiento.
+- (Bauty / Claude) El corrimiento por desplazamiento sobre los clips (PLAN-CIERRE §0.3, paso 1).
+  El techo ya está medido: 1,2 %.
+- (Los dos) Decidir el `b_factor` de la ELP (0,6 seguro y ancho, 0,1–0,3 más justo).
+
 ## 2026-12-03 — T16: fechas nuevas y plan hasta el 15/12; corrimiento por desplazamiento
 
 Tarea: T16 (y T12 para la mejora). Persona/agente: Bauty / Claude Code. Rama

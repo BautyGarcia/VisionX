@@ -110,8 +110,14 @@ ELP estéreo USB (2×1920×1080, 60 fps)
 | GT sintético, **cámara distinta** (90°, 12 cm) supuesta ELP | −68,8 % en todos los rangos (error de escala puro) | 11-19 (noche, robustez) |
 | Cámara distinta + **un objeto a distancia conocida** | 68,8 % → **1,2–3,7 %** | 11-19 (noche, robustez) |
 | Inclinación de la cámara estimada del piso (GT) | ~1° de error cuando se ve el piso | 11-19 (noche, altura) |
-| Red de entrada (a) en hermanas / distinta | **Pendiente** (Bauty entrenando) | — |
-| Medición con cinta de la prueba A (reemplaza al banco ELP; cinta, por objeto) | **Pendiente** (Bauty) | — |
+| Red de entrada en cámaras no vistas (simulación) | 12,7 % de error de focal por cuadro (v2); red + 15 s girando: **0,9 %** | 11-22 |
+| Autocalibración en video real de la ELP, con lente (G) | focal **−0,6 %** de mediana contra el tablero (41 tramos); sin lente +6,1 % | 11-23 (noche) |
+| **Cinta, lugar 2: ELP calibrada + CREStereo preciso** (8 objetos, 0,5–3,5 m, plomada) | error mediano **1,3 %**, P90 2,7 %, 100 % dentro de 5 % (SGBM B0: 2,0 %) | 12-03 |
+| Cinta, lugar 2: la misma ELP tratada como desconocida («Cámara nueva», sin referencia) | **46 %** de mediana: un corrimiento constante de 1/Z (+0,43 m⁻¹, ~16 px) | 12-03 |
+| … con ese corrimiento conocido y la escala de la separación (techo del desplazamiento) | **1,2 %**: igual que el tablero | 12-03 |
+| … corrigiendo el corrimiento con un objeto lejano (bolso a 3,2 m) | 1,6 % de mediana en los controles (máx. 7,2 %) | 12-03 |
+| Voz en vivo después de «calibrá» con dos objetos | botella 0 %, mochila −8 %, bolso −10 % | 12-03 (traza del 24/11) |
+| U-Net en la ELP real (lugar 2) | el intervalo del 90 % cubre el 100 %: segura pero 6 veces más ancha de lo necesario (factor 0,10 contra 0,6) | 12-03 |
 
 ### Interacción
 
@@ -138,7 +144,7 @@ ELP estéreo USB (2×1920×1080, 60 fps)
 | Clips ELP de desarrollo | Modos, demos, latencia (`dev-1114-*`) | 12 clips | 11-14 |
 | `cinta-s7` | Corrección de disparidad y cinta | 5 distancias × 3 pares | 11-13 |
 | **GT sintético (Replica)** | Distancia por objeto con verdad exacta; cámaras hermanas y distinta | 1440 vistas, 15 088 objetos | 11-19 (noche) |
-| Cinta de la prueba A (`s1`, dos lugares, 10–15 objetos) | La prueba real por objeto | **Pendiente** | — |
+| Cinta de la prueba A (`s1`, dos lugares) | La prueba real por objeto | 7 + 8 objetos, 0,5–3,5 m; el lugar 1 tiene referencia de ±5 cm | 11-23, 12-03 |
 
 ## 7. Lo que no funcionó (y por qué cuenta)
 
