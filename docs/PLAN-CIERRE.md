@@ -75,13 +75,12 @@ el 1,3 %, y Tomás suma los puntos 5 y 6 de la sección 0.4.
 | vie 4, tarde | Revisar el borrador del póster y mandar correcciones (textos y figuras) | Correcciones enviadas |
 | vie 4 en adelante, en rama | Arreglos del lugar 1 (sección 0.4), empezando por **el punto 5**, que explica parte del error del lugar 2 | PR con tests, apagado por defecto hasta probarse en la Mac |
 | sáb 5, mañana | Revisar cada número del póster contra BITACORA y POSTER-INSUMOS | Visto bueno antes de imprimir |
-| sáb 5 | PR #99 (README en inglés): actualizar fechas y la línea vieja de «Bauty, desde el 21/11», e integrarlo o cerrarlo | PR integrado o cerrado |
 | sáb 5, tarde | Decidir el `b_factor` con Bauty | Decisión en BITACORA |
 | **dom 6** | Preparar la Mac de la demo (checklist de [EXPO](EXPO.md)) | Dos ensayos completos de la defensa entre los dos, con las preguntas difíciles (0.5) |
 | **lun 7** | **Defensa** | **Defensa** |
 | **mar 8 – jue 10** | Estimador del corrimiento en `depth/` con tests y evaluado en clips. Sesión M8/M10 con la cámara ([MEDICION-MODOS](MEDICION-MODOS.md)) | Paso «corrite de costado» en «Cámara nueva» y arreglos del lugar 1. Sesión M8/M10 por Discord. Si los corre en su PC: el corrimiento en recorridos simulados con verdad conocida |
 | **vie 11 – sáb 12** | **Medición real final con la ELP** (0.3, paso 3). D435i si se consiguió | Evaluar lo que se pueda en la PC; figuras del informe |
-| **dom 13 – lun 14** | Informe: método de profundidad, datos y resultados de profundidad. Reproducir lo de Tomás desde cero | Informe: introducción, sistema (app, voz, detección y modos) y sus resultados. Reproducir lo de Bauty desde cero. README (PR #99), ROADMAP y BITACORA al día |
+| **dom 13 – lun 14** | Informe: método de profundidad, datos y resultados de profundidad. Reproducir lo de Tomás desde cero | Informe: introducción, sistema (app, voz, detección y modos) y sus resultados. Reproducir lo de Bauty desde cero. README (fechas y la línea vieja de «Bauty, desde el 21/11»), ROADMAP y BITACORA al día |
 | **mar 15** | **Entrega final** | **Entrega final** |
 
 La discusión del informe se escribe entre los dos. En el archivo final edita uno por vez.
