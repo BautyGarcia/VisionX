@@ -102,10 +102,17 @@ voz y asistente juntos en la Mac, con los cuatro modos.
 **Evidencia:** `uv run ruff format --check .`, `uv run ruff check .` y `uv run pytest`
 (1426 tests, salida 0) en la Mac, con todos los extras.
 
-**Límites:** el arreglo no se probó todavía en vivo con la ELP ni con un «sí» dicho de verdad.
+**Prueba en vivo con la rama (5/12, 18:10, Bauty):** misma Mac, ELP y comando, traza
+`outputs/vivo-fix.jsonl` (fuera de Git).
+- En «describí», «leé» y las dos ampliaciones, «¿Querés más detalle?» sonó siempre **al final**.
+  34 frases reproducidas, ninguna desplazada (antes, 4).
+- «Sí, quiero más detalle» y «Quiero más detalle» no entraron por la regla del «sí» sino como
+  pregunta libre; igual ampliaron bien, porque Claude recuerda la conversación. Un «sí» se
+  transcribió «Sí, majeta» y no se entendió. Queda para Tomás: sumar esas frases a la regla.
 
-**Próximo paso:** Bauty prueba en vivo un «describí» o «leé» con la rama (la pregunta tiene que
-sonar al final) y se integra antes de la defensa del 7. Tomás: puntos 2 y 3.
+**Límites:** n = 1 sesión; el «sí» corto no llegó a probarse por la regla.
+
+**Próximo paso:** integrar antes de la defensa del 7. Tomás: puntos 2 y 3 y las frases del «sí».
 
 ## 2026-12-04 — T16: qué va en la preentrega y tareas del 4 y del 5 para los dos
 
