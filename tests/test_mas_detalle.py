@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from types import SimpleNamespace
 
 import numpy as np
@@ -11,9 +12,9 @@ from visionx.app.controller import Controller, Say
 from visionx.assistant import Assistant, AssistantSettings
 from visionx.assistant.core import KINDS, MORE_OFFER, offer_more, system_prompt
 from visionx.detection.catalog import COCO_CLASSES, ClassCatalog
-from visionx.shared.contracts import Mode
+from visionx.shared.contracts import Mode, Priority
 from visionx.voice.commands import EXPAND, NO, YES, CommandParser
-from visionx.voice.output import AudioOutput, FakePlayer
+from visionx.voice.output import AudioOutput, FakePlayer, Outcome
 
 PARSER = CommandParser(ClassCatalog(COCO_CLASSES), questions=True)
 IMG = np.zeros((72, 128, 3), np.uint8)
@@ -141,4 +142,53 @@ def test_no_cierra_y_si_suelto_no_hace_nada():
     assert _dicho(out)[-1] == "Dale."
     ctl.handle_text("Sí")  # ya no hay ofrecimiento abierto
     assert len(h.commands) == 1 and _dicho(out)[-1] == "Dale."
+    out.close()
+
+
+class _LongAnswer:
+    """Una respuesta que tarda en decirse (0,4 s) y después la pregunta, como en describir."""
+
+    def __init__(self):
+        self.commands = []
+
+    def start(self, command, view, now_ns):
+        self.commands.append(command)
+        if command.target == EXPAND:
+            return [Say("Más detalle.", Priority.LONG)]
+        return [Say("x" * 400, Priority.LONG), Say(MORE_OFFER, Priority.LONG)]
+
+    def tick(self, command, view, now_ns):
+        return [], True
+
+
+def _ctl_largo(offer_s):
+    out = AudioOutput(_Synth(), FakePlayer(realtime=True))  # 1 carácter = 1 ms de audio
+    h = _LongAnswer()
+    ctl = Controller(PARSER, out, handlers={Mode.DESCRIBE: h})
+    ctl.offer_s = offer_s
+    return ctl, out, h
+
+
+def test_la_pregunta_suena_al_final_y_el_si_cuenta_desde_que_sono():
+    # La ventana (0,15 s) es más corta que la respuesta (0,4 s): si contara desde que la
+    # pregunta entró a la cola, el «sí» llegaría tarde (en vivo, 5/12).
+    ctl, out, h = _ctl_largo(0.15)
+    ctl.handle_text("Describí")
+    out.wait_idle(3)
+    offer = [r for r in out.records if r.text_or_sound == MORE_OFFER]
+    assert offer and offer[0].outcome is Outcome.PLAYED
+    assert out.records[-1].text_or_sound == MORE_OFFER  # después de la respuesta, sin cortarla
+    assert all(r.outcome is Outcome.PLAYED for r in out.records)
+    ctl.handle_text("Sí")
+    assert [c.target for c in h.commands] == [None, EXPAND]
+    out.close()
+
+
+def test_el_si_vence_despues_de_que_sono_la_pregunta():
+    ctl, out, h = _ctl_largo(0.15)
+    ctl.handle_text("Describí")
+    out.wait_idle(3)
+    time.sleep(0.25)
+    ctl.handle_text("Sí")
+    assert len(h.commands) == 1
     out.close()

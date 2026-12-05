@@ -218,7 +218,7 @@ class Controller:
             from visionx.modes import body
 
             if interp.mode is Mode.CONTROL and interp.target in (YES, NO):
-                offered = self._offer_until_ns is not None and now <= self._offer_until_ns
+                offered = self._offer_open(now)
                 self._offer_until_ns = None
                 if not offered:
                     self._on_event("orden", order)  # un «sí» suelto: no hay nada que ampliar
@@ -493,6 +493,26 @@ class Controller:
             self.output.cancel(request_id)
         self._extra_audio_ids.clear()
 
+    def _offer_open(self, now: int) -> bool:
+        """¿Un «sí» o un «no» contestan ahora a «¿Querés más detalle?»?
+
+        La ventana cuenta desde que la pregunta terminó de sonar, no desde que entró a la cola:
+        va detrás de la respuesta, que puede tardar 10 s o más en decirse. Mientras todavía no
+        sonó (o está sonando), la ventana sigue abierta.
+        """
+        if self._offer_until_ns is None:
+            return False
+        records = getattr(self.output, "records", None)
+        if records is not None:
+            offer = next((r for r in reversed(records) if r.text_or_sound == MORE_OFFER), None)
+            if offer is not None:
+                if offer.ended_ns is None:
+                    return True
+                # El fin de la pregunta está en el reloj de la salida de audio.
+                clock = getattr(self.output, "clock", self.clock)
+                return clock.now_ns() <= offer.ended_ns + int(self.offer_s * 1e9)
+        return now <= self._offer_until_ns
+
     def _say(
         self,
         say: Say,
@@ -511,7 +531,7 @@ class Controller:
             deadline = self._past_deadline(request_id, deadline)
             if now > deadline:
                 return
-        if say.text_or_sound == MORE_OFFER:  # abre la ventana del «sí»
+        if say.text_or_sound == MORE_OFFER:  # abre la ventana del «sí» (ver _offer_open)
             self._offer_until_ns = now + int(self.offer_s * 1e9)
         if say.replace:
             self.output.cancel(request_id)
