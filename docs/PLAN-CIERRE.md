@@ -57,7 +57,7 @@ el 1,3 %, y Tomás suma los puntos 5 y 6 de la sección 0.4.
 | Cuándo | Tarea | Listo cuando |
 |---|---|---|
 | vie 4, mañana | Si el ensayo del 3 no se hizo: `git pull` en `main`, `uv sync` con todos los extras y abrir la app con la ELP ([PRUEBA-EN-VIVO](PRUEBA-EN-VIVO.md)). Probar buscar, distancia, leer y describir, y la voz | Los cuatro modos responden por voz al menos una vez |
-| vie 4, mañana | Grabar 2–3 min de pantalla con la app en uso (video de respaldo para la entrega y la defensa) | Video guardado fuera de Git, con el enlace en BITACORA |
+| vie 4, mañana | ~~Grabar 2–3 min de pantalla con la app en uso (video de respaldo)~~ **Descartado el 5/12 (Bauty):** en la defensa va la app en vivo | — |
 | vie 4, lo antes posible | Póster en borrador: estructura, textos cortos, los números de [POSTER-INSUMOS](POSTER-INSUMOS.md) §5 (incluido el lugar 2) y las figuras que haya | PDF del borrador |
 | vie 4 | **Entrega parcial:** mandarle a Agus el póster en borrador y un mail corto con el estado (qué anda, qué se midió, qué falta hasta el 15). El video de la app, si está, como enlace | Mail enviado |
 | vie 4, tarde y noche | Prototipo del corrimiento por desplazamiento sobre los clips (sección 0.3, paso 1), sin cámara | `c` comparado contra el tablero en BITACORA, salga bien o mal |

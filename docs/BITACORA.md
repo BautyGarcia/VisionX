@@ -40,6 +40,81 @@ En documentación puede escribirse «sin pruebas de software ni mediciones; revi
 y diff». En una medición real, conservar CSV/JSONL/artefacto verificable; un texto sin datos
 no reemplaza la evidencia. No pegar secretos, pesos ni videos en esta bitácora.
 
+## 2026-12-05 — T12: el corrimiento por desplazamiento sobre los clips (PLAN-CIERRE §0.3, paso 1)
+
+Tarea: T12 (mejora de §0.3). Persona/agente: Bauty / Claude Code. Rama
+`a/T12-corrimiento-desplazamiento`. Mac M2 Max, MPS, sin cámara.
+
+**Objetivo:** ver si correr la cámara de costado alcanza para medir el corrimiento de
+disparidad `c` de la ELP tratada como desconocida, comparándolo contra el tablero.
+
+**Cómo** (`scripts/profundidad/corrimiento_desplazamiento.py`, nuevo):
+- Clips con la cámara en movimiento del 14/11: `dev-1114-buscar-a/b/c` y
+  `dev-1114-acercarse-1/2/3`.
+- Cada clip se rectifica con el perfil `camara-desconocida-2` (alta del 24/11). El ojo derecho
+  se alinea con el clásico sobre los cuadros elegidos, como en la app y en `bench evaluar
+  --camara`.
+- **Tramos:** se buscan pares (t, t+5/10/20 cuadros) del ojo izquierdo con paralaje de
+  traslación de 1–6°. Se eligen hasta 15 por clip, separados entre sí y con más puntos.
+- **Movimiento:** matriz esencial con la K del perfil, triangulación y 1/Z salvo escala.
+- **Ajuste:** CREStereo preciso da la disparidad del perfil d (px a 1920) en esos puntos. Se
+  ajusta d = a·(1/Z_mov) + c con recorte a 3·MAD.
+- **Filtro sin mirar el tablero:** error estándar de c ≤ 1 px y P90/P10 de 1/Z ≥ 1,8.
+- **Verdad:** el mismo ajuste con 1/Z del tablero (`elp-2026-11-11-corregida`) en los mismos
+  puntos.
+- **Techo del método:** la misma cuenta con el movimiento medido en la rectificada del tablero
+  (cámara conocida exacta).
+
+**Resultados** (`outputs/corrimiento/20261205-173147-mov-perfil/` y
+`20261205-174009-mov-tablero/`, fuera de Git):
+
+| Clip | c tablero (px a 1920) | c movimiento, perfil | Diferencia | Techo (mov. con tablero) |
+|---|---:|---:|---:|---:|
+| acercarse-1 | 13,07 | 12,80 (12 de 15 tramos) | −0,27 | −0,55 |
+| acercarse-2 | 16,87 | 16,13 (4 de 10) | −0,73 | −0,06 |
+| acercarse-3 | 16,48 | 18,95 (5 de 7) | +2,47 | −0,41 |
+| buscar-a | 14,11 | 16,95 (5 de 13) | +2,85 | +0,94 |
+| buscar-b | 14,57 | 15,66 (7 de 13) | +1,09 | +0,59 |
+| buscar-c | 17,75 | 16,09 (14 de 15) | −1,66 | −0,78 |
+| **Mediana de \|diferencia\|, por clip** | | | **1,38 px** | **0,57 px** |
+| Por tramo (47 y 50 que pasan el filtro) | | | 2,47 px (6 % ≤ 0,3 px) | 0,93 px (16 % ≤ 0,3 px) |
+
+- Sin sesgo: la mediana de la diferencia por tramo es +0,10 px (perfil) y −0,13 px (techo). El
+  error es dispersión, que baja al juntar tramos.
+- En distancia, con f·B ≈ 38 px·m: 1,4 px es ~4 % a 1 m, ~7 % a 2 m y ~11 % a 3 m. Hoy, sin
+  corregir, el error es 46 % (lugar 2). Con 0,57 px (techo): 1,5 / 3 / 4,5 %.
+- El corrimiento cambia de clip a clip (13–18 px), porque la alineación del derecho se vuelve a
+  estimar en cada uno. Confirma que hay que medirlo con la alineación congelada (§0.4, punto 1).
+
+**Lecturas:**
+1. **No llega al criterio de §0.3** (≤ 0,3 px en la mediana de los tramos), ni con la cámara
+   conocida. Con la cámara del perfil queda en ~1,4 px por clip.
+2. **Lo que más pesa es no conocer la cámara, no el método.** Diagnóstico sobre los mismos
+   tramos (`buscar-a`):
+   - con la K del tablero, la escala del movimiento varía ~4–9 % entre puntos;
+   - con la del perfil, 12–20 %, y depende de la zona de la imagen;
+   - el centro óptico del perfil está a 925 px, contra 959 del tablero (34 px).
+   Con la cámara exacta, el error por clip baja de 1,4 a 0,6 px.
+3. **La verdad de este protocolo tampoco es mejor que ~1 px.** El c del tablero varía
+   1,0–1,6 px (MAD) entre tramos del mismo clip, aunque su error estándar formal es 0,1–0,2 px;
+   en `acercarse-2`, 11–13 px. Posible causa: la alineación tiene términos radiales, así que el
+   corrimiento no es del todo constante en la imagen. Con estos clips, 0,3 px no se puede
+   verificar. Hace falta la cinta (paso 3).
+4. Los clips no se grabaron con el gesto pedido (correrse 30–50 cm de costado): son búsquedas
+   y acercamientos. Muchos tramos son casi solo giro o de frente.
+
+**Límites:** escenas del 14/11 con el perfil del 24/11 (misma ELP); el corrimiento real del
+día puede diferir. Una sola semilla de selección de tramos. El script es un prototipo, sin
+tests. No se tocó código de la app.
+
+**Próximo paso:**
+- Para el póster: va como próximo paso con este número parcial (de 46 % a ~4–11 % de error
+  según la distancia, sin objetos de referencia), no como resultado logrado.
+- Antes de integrarlo (8–10/12): sumar el centro óptico a lo que mide el giro (G) y probar el
+  gesto real de costado.
+- Si en la cinta del 11–12/12 no mejora, queda «calibrá» con un objeto lejano (1,6 %, lugar 2)
+  como camino principal.
+
 ## 2026-12-05 — T08: prueba de la app en vivo con la ELP y «¿Querés más detalle?» al final
 
 Tarea: T08 (y el ensayo de la app de PLAN-CIERRE §0.2). Persona/agente: Bauty / Claude Code.
@@ -112,7 +187,12 @@ voz y asistente juntos en la Mac, con los cuatro modos.
 
 **Límites:** n = 1 sesión; el «sí» corto no llegó a probarse por la regla.
 
-**Próximo paso:** integrar antes de la defensa del 7. Tomás: puntos 2 y 3 y las frases del «sí».
+**Decisión (Bauty, 5/12):** no se graba el video de respaldo de PLAN-CIERRE §0.2. En la
+defensa se muestra la app andando en vivo.
+
+**Próximo paso:** integrado en `main` (#103) antes de la defensa del 7. Tomás: puntos 2 y 3 y
+las frases del «sí».
+
 
 ## 2026-12-04 — T16: qué va en la preentrega y tareas del 4 y del 5 para los dos
 
