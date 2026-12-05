@@ -226,7 +226,9 @@ class ReadHandler:
             from visionx.assistant.core import MORE_OFFER, offer_more
 
             if offer_more(job):
-                says.append(Say(MORE_OFFER, Priority.SHORT))
+                # Con la prioridad de la respuesta: va detrás de ella. Con SHORT se adelantaba
+                # y cortaba la frase que estaba sonando (en vivo con la ELP, 5/12).
+                says.append(Say(MORE_OFFER, Priority.LONG))
             return says, True
         return says, False
 

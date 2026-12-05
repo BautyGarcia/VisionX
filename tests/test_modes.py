@@ -50,6 +50,7 @@ from visionx.shared.contracts import (
     Command,
     DistancePolicy,
     Mode,
+    Priority,
     SpatialObject,
     StereoFrame,
 )
@@ -1758,6 +1759,28 @@ def test_describe_falls_back_to_template_when_the_assistant_fails():
     h.start(c, View(None, m), int(1.2 * SEC))
     says, done = h.tick(c, View(None, m), int(1.3 * SEC))
     assert texts(says) == ["Al frente, una silla a 1,6 metros."] and done
+
+
+def test_the_more_offer_goes_after_the_answer_with_its_priority():
+    # En vivo (5/12) «¿Querés más detalle?» iba con más prioridad que la respuesta: sonaba
+    # primero y cortaba la frase que estaba sonando.
+    from visionx.assistant.core import MORE_OFFER
+
+    a = FakeAssistant(("Sí, la silla de adelante está libre.", "Hay otra al fondo."))
+    submit = a.submit
+
+    def with_more(*args, **kw):
+        job = submit(*args, **kw)
+        job.more = True  # Claude marcó [MÁS]
+        return job
+
+    a.submit = with_more
+    h, c = describe(assistant=a), cmd(Mode.DESCRIBE, "¿Hay algún lugar para sentarme?", t_s=1)
+    seen = joint(1.05, 10, [("chair", 0, 3)])
+    h.start(c, View(seen, None), int(1.1 * SEC))
+    says, done = h.tick(c, View(seen, None), int(2.3 * SEC))
+    assert texts(says)[-1] == MORE_OFFER and len(says) == 3 and done
+    assert {s.priority for s in says} == {Priority.LONG}
 
 
 def test_free_question_goes_to_the_assistant_with_the_question():

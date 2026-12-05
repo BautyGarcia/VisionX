@@ -1101,6 +1101,29 @@ def test_read_with_assistant_sends_the_selected_image_and_ocr(handlers):
     assert [s.text_or_sound for s in says] == ["Adelante tenés una caja que dice «TITA»."] and done
 
 
+def test_read_more_offer_goes_after_the_answer_with_its_priority(handlers):
+    from visionx.assistant.core import MORE_OFFER
+
+    handler, cmd = handlers(), command()
+    handler.assistant = _Assistant()
+    submit = handler.assistant.submit
+
+    def with_more(*args, **kw):
+        job = submit(*args, **kw)
+        job.more = True  # Claude marcó [MÁS]
+        return job
+
+    handler.assistant.submit = with_more
+    handler.start(cmd, View(captured=frame()), SEC // 10)
+    finish_selection(handler, cmd)
+    says, done = handler.tick(cmd, View(), 2 * SEC)
+    assert [s.text_or_sound for s in says] == [
+        "Adelante tenés una caja que dice «TITA».",
+        MORE_OFFER,
+    ]
+    assert {s.priority for s in says} == {Priority.LONG} and done
+
+
 def test_read_all_and_assistant_failure_use_the_block_reading(handlers):
     from visionx.voice.commands import READ_ALL
 

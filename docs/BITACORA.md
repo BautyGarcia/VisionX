@@ -40,6 +40,80 @@ En documentación puede escribirse «sin pruebas de software ni mediciones; revi
 y diff». En una medición real, conservar CSV/JSONL/artefacto verificable; un texto sin datos
 no reemplaza la evidencia. No pegar secretos, pesos ni videos en esta bitácora.
 
+## 2026-12-05 — T08: prueba de la app en vivo con la ELP y «¿Querés más detalle?» al final
+
+Tarea: T08 (y el ensayo de la app de PLAN-CIERRE §0.2). Persona/agente: Bauty / Claude Code.
+Rama `a/T08-mas-detalle-al-final`, sobre `main` en `41fba79`.
+
+**Objetivo:** comprobar que `main` anda en vivo para la defensa: ELP, YOLO, CREStereo, Whisper,
+voz y asistente juntos en la Mac, con los cuatro modos.
+
+**Prueba en vivo (5/12, 17:02, ~4 min):**
+- Mac M2 Max, ELP en el índice 1 (con el iPhone conectado), auriculares PRO X para el
+  micrófono y la salida. Comando de [PRUEBA-EN-VIVO](PRUEBA-EN-VIVO.md) §3 con `--camara elp`
+  (calibración `elp-2026-11-11-corregida`, distancias «precisas»), `--profundidad crestereo`,
+  sin el preciso. Traza `outputs/beta/vivo-1204.jsonl` (fuera de Git).
+- **Los cuatro modos responden por voz.** Buscar guía al peluche hasta centrarlo (0,74 m) y
+  termina con «listo»; distancia: «El peluche amarillo está a 1,7 metros, al frente, en el piso
+  junto a la puerta» (Bauty: estaba a 1,7 m; una sola medida, sin cinta en la traza); leer lee
+  la etiqueta de un frasco; describir da tres frases.
+- 0 errores en detector (2956 cuadros), profundidad (1326) y espacial; 0 de 40 frases con
+  cortes de voz.
+- Tiempos desde que se suelta el espacio (`visionx.app latencias`, n = 1 por modo):
+
+| Orden | Voz a texto | Primera frase | Primer texto de Claude |
+|---|---:|---:|---:|
+| Buscá el peluche | 139 ms | 142 ms | — |
+| ¿A qué distancia está el peluche? | 190 ms | 2095 ms | 1,28 s |
+| Leé (dos veces) | 158 / 179 ms | 4937 / 4373 ms | 1,59 / 1,15 s |
+| Describí | 271 ms | 2732 ms | 1,01 s |
+
+**Problemas vistos en la traza:**
+1. **«¿Querés más detalle?» sonaba antes de la respuesta** y cortaba la frase que estaba
+   sonando (cuatro frases «desplazadas»: en la pregunta libre y en los dos «leé» se perdió la
+   primera frase de la respuesta). Es lo único que Bauty notó raro. Arreglado en esta rama
+   (abajo).
+2. En buscar no llegó a decirse «Centrado. Está a 0,7 metros»: la tapó un aviso de obstáculo
+   («Cuidado: algo adelante, a 50 centímetros»; una vez dijo 10 cm, probablemente la mesa o la
+   mano) y venció antes de sonar. El aviso también demoró 3 s el «Listo, terminé de buscar».
+   No se toca antes de la defensa; queda para Tomás.
+3. «Hola VisionX» se transcribió «O la visión X.» y fue como pregunta libre, no como la
+   presentación. Queda para Tomás (sumar la variante a las reglas).
+4. En leer, el OCR leyó solo «SUPRITOS» y «CRCAS»; Claude agregó «parece decir
+   dextrometorfano» (y en el primer intento, sin OCR, «parece decir Ibuprofeno»). Falta
+   confirmar qué decía la etiqueta: si no lo decía, Claude agrega texto que no se leyó.
+
+**Arreglo de «¿Querés más detalle?»:**
+- Causa: en describir y leer, las frases de la respuesta van con `Priority.LONG` y la pregunta
+  iba con `Priority.SHORT`. En la salida de audio, más prioridad se adelanta en la cola y corta
+  lo que suena. En distancia todo va con `SHORT` y por eso salía bien.
+- `modes/describe.py` y `modes/read.py`: la pregunta va con la prioridad de la respuesta
+  (`LONG`). A igual prioridad la cola respeta el orden de llegada, así que suena al final.
+- `app/controller.py`: la ventana de 15 s para contestar «sí» ahora cuenta desde que la
+  pregunta **terminó de sonar** (registro de la salida de audio), no desde que entró a la
+  cola. Si no, detrás de una respuesta de ~10 s quedaban ~5 s para contestar. Mientras la
+  pregunta no sonó, la ventana sigue abierta.
+- Tests: `test_the_more_offer_goes_after_the_answer_with_its_priority` (describir),
+  `test_read_more_offer_goes_after_the_answer_with_its_priority` (leer) y dos en
+  `tests/test_mas_detalle.py` con audio en tiempo real (la pregunta suena última sin cortar a
+  nadie y el «sí» vale aunque la respuesta dure más que la ventana; vence después). Sin el
+  arreglo fallan los dos de orden y el del «sí» detrás de una respuesta larga.
+
+**Evidencia:** `uv run ruff format --check .`, `uv run ruff check .` y `uv run pytest`
+(1426 tests, salida 0) en la Mac, con todos los extras.
+
+**Prueba en vivo con la rama (5/12, 18:10, Bauty):** misma Mac, ELP y comando, traza
+`outputs/vivo-fix.jsonl` (fuera de Git).
+- En «describí», «leé» y las dos ampliaciones, «¿Querés más detalle?» sonó siempre **al final**.
+  34 frases reproducidas, ninguna desplazada (antes, 4).
+- «Sí, quiero más detalle» y «Quiero más detalle» no entraron por la regla del «sí» sino como
+  pregunta libre; igual ampliaron bien, porque Claude recuerda la conversación. Un «sí» se
+  transcribió «Sí, majeta» y no se entendió. Queda para Tomás: sumar esas frases a la regla.
+
+**Límites:** n = 1 sesión; el «sí» corto no llegó a probarse por la regla.
+
+**Próximo paso:** integrar antes de la defensa del 7. Tomás: puntos 2 y 3 y las frases del «sí».
+
 ## 2026-12-04 — T16: qué va en la preentrega y tareas del 4 y del 5 para los dos
 
 Tarea: T16. Persona/agente: Bauty / Claude Code. Rama `a/T04-lugar-2`. Solo documentación.
